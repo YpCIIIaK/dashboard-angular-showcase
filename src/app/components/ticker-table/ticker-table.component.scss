@@ -1,0 +1,165 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+.head,
+.row {
+  display: grid;
+  grid-template-columns: 1.4fr 1.1fr 0.9fr 1fr 1fr;
+  align-items: center;
+  gap: 8px;
+  padding: 0 18px;
+}
+
+.head {
+  height: 40px;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 2;
+
+  button,
+  span {
+    background: none;
+    border: none;
+    color: var(--text-dim);
+    font:
+      600 11px/1 var(--font);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    text-align: left;
+    padding: 0;
+  }
+  button:hover {
+    color: var(--text);
+  }
+  .col-price,
+  .col-change,
+  .col-vol {
+    text-align: right;
+    justify-self: end;
+  }
+  .col-spark {
+    text-align: center;
+    justify-self: center;
+    cursor: default;
+  }
+}
+
+.viewport {
+  flex: 1;
+  min-height: 0;
+}
+
+.row {
+  height: 52px;
+  border-bottom: 1px solid var(--border-soft);
+  cursor: pointer;
+  transition: background 0.12s ease;
+
+  &:hover {
+    background: var(--bg-elev);
+  }
+  &.selected {
+    background: linear-gradient(90deg, rgba(129,140,248,0.12) 0%, transparent 80%);
+    box-shadow: inset 3px 0 0 var(--accent);
+  }
+}
+
+.col-sym {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.star {
+  background: none;
+  border: none;
+  color: var(--text-faint);
+  font-size: 16px;
+  cursor: pointer;
+  padding: 2px;
+  line-height: 1;
+  transition: color 0.15s ease, transform 0.15s ease;
+
+  &:hover {
+    transform: scale(1.2);
+    color: var(--text-dim);
+  }
+  &.on {
+    color: var(--warn);
+  }
+}
+.sym-id {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+.base {
+  font-weight: 600;
+  font-size: 14px;
+}
+.quote {
+  color: var(--text-faint);
+  font-size: 11px;
+}
+
+.col-price {
+  text-align: right;
+  justify-self: end;
+  font-size: 14px;
+  font-weight: 500;
+  transition: color 0.1s ease;
+
+  &.up {
+    color: var(--up);
+  }
+  &.down {
+    color: var(--down);
+  }
+}
+
+.col-change {
+  justify-self: end;
+}
+.pill {
+  font-size: 13px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 7px;
+
+  &.up {
+    color: var(--up);
+    background: var(--up-soft);
+  }
+  &.down {
+    color: var(--down);
+    background: var(--down-soft);
+  }
+}
+
+.col-spark {
+  justify-self: center;
+  width: 120px;
+  height: 36px;
+}
+
+.col-vol {
+  text-align: right;
+  justify-self: end;
+  color: var(--text-dim);
+  font-size: 13px;
+}
+
+.empty {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  color: var(--text-faint);
+  font-size: 14px;
+  padding: 40px;
+  text-align: center;
+}
